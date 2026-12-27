@@ -1,6 +1,6 @@
 /** The small things of the page: pills with results, chips of the stack, buttons and the line at the end. */
 import { BLUE, CELESTE, CORAL, INK, MINT, PINK, SUN, VIOLET, WHITE } from "./colours.mjs";
-import { rainbow } from "./scene.mjs";
+import { bends, CALM, rainbow } from "./scene.mjs";
 import { num, text, widthOf } from "./type.mjs";
 
 const svg = (w, h, label, body) =>
@@ -86,9 +86,13 @@ export function ending() {
     846,
     78,
     "The line bends into a smile",
-    `<style>.e{transform-box:fill-box;transform-origin:center;animation:e 9s infinite}@keyframes e{0%,40%{transform:none}46%,60%{transform:scale(1,.25)}66%{transform:scale(1.15)}70%,100%{transform:none}}@media (prefers-reduced-motion:reduce){.e{animation:none}}</style>` +
+    `<style>.e{transform-box:fill-box;transform-origin:center;animation:e 9s infinite}@keyframes e{0%,40%{transform:none}46%,60%{transform:scale(1,.25)}66%{transform:scale(1.15)}70%,100%{transform:none}}${CALM}</style>` +
       `<defs>${rainbow("line", ["#38b6f5", "#2e8bff", "#8a63ff", "#ec5fc0", "#ff6b5e", "#ffb52e"], 0, 846)}</defs>` +
-      `<path fill="none" stroke="url(#line)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="${smile(34)}"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="${times}" keySplines="0 0 1 1;.5 0 .3 1;0 0 1 1;.2 .6 .3 1;.4 0 .5 1;0 0 1 1" values="${shapes}"/></path>` +
+      bends(
+        `fill="none" stroke="url(#line)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"`,
+        smile(34),
+        `<animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="${times}" keySplines="0 0 1 1;.5 0 .3 1;0 0 1 1;.2 .6 .3 1;.4 0 .5 1;0 0 1 1" values="${shapes}"/>`,
+      ) +
       `<circle class="e" cx="409" cy="14" r="6" fill="#ec5fc0"/><circle class="e" cx="437" cy="14" r="6" fill="#ff6b5e"/>`,
   );
 }

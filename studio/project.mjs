@@ -4,6 +4,7 @@
  */
 import { BLUE, CELESTE, INK, MINT, SUN, WHITE } from "./colours.mjs";
 import { EMBLEM } from "./emblem.mjs";
+import { bends, CALM } from "./scene.mjs";
 import { num, text, widthOf } from "./type.mjs";
 
 const TURN = 10;
@@ -40,7 +41,12 @@ function terminal() {
     `<path class="frame" fill="none" stroke="${SUN}" stroke-width="5" stroke-linecap="round" d="${corner(58, 182, 1, 1)}${corner(192, 182, -1, 1)}${corner(58, 350, 1, -1)}${corner(192, 350, -1, -1)}"/>` +
     `<ellipse class="oval" cx="125" cy="266" rx="54" ry="70" fill="#fff" fill-opacity=".07" stroke="${CELESTE}" stroke-opacity=".55" stroke-width="3"/>` +
     `<g class="sign"><circle cx="105" cy="248" r="7.5" fill="${SUN}"/><circle cx="145" cy="248" r="7.5" fill="${SUN}"/>` +
-    `<path fill="none" stroke="${SUN}" stroke-width="8" stroke-linecap="round" d="${mouth(24)}"><animate attributeName="d" dur="${TURN}s" repeatCount="indefinite" calcMode="spline" keyTimes="${times}" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;.2 .7 .3 1;.4 0 .6 1;0 0 1 1" values="${shapes}"/></path></g>` +
+    bends(
+      `fill="none" stroke="${SUN}" stroke-width="8" stroke-linecap="round"`,
+      mouth(24),
+      `<animate attributeName="d" dur="${TURN}s" repeatCount="indefinite" calcMode="spline" keyTimes="${times}" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;.2 .7 .3 1;.4 0 .6 1;0 0 1 1" values="${shapes}"/>`,
+    ) +
+    `</g>` +
     `<g class="done"><circle cx="125" cy="266" r="56" fill="${MINT}"/><path class="tick" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" pathLength="100" d="M101 268L119 286L151 249"/></g>` +
     say("Look at the camera", "look") +
     say("Smile to pay", "smile") +
@@ -67,7 +73,7 @@ const css = [
   `@keyframes shade{0%,${pc(PAID)}{transform:none}${pc(PAID + 0.04)}{transform:scale(.6);opacity:.14}${pc(PAID + 0.08)},100%{transform:none}}`,
   `@keyframes frame{0%,100%{transform:none}50%{transform:scale(1.035)}}`,
   // Without motion: the smile and the slip, and nothing blinks.
-  `@media (prefers-reduced-motion:reduce){*{animation:none!important}}`,
+  CALM,
 ].join("");
 
 const page = (w, h, body, across = 'x1="0" y1="0" x2="1" y2=".55"') =>
@@ -121,6 +127,6 @@ export const projectNarrow = () =>
       ["No card, no phone,", "no PIN: look at", "the terminal, smile,", "and the payment", "goes through."]
         .map((line, i) => text(line, { size: 29, x: 40, y: 382 + i * 40, fill: "#f3f0ff" }))
         .join("") +
-      button(40, 610, "See the project", 27),
+      button(40, 612, "See the project", 25),
     'x1="0" y1="0" x2=".62" y2="1"',
   );

@@ -110,6 +110,10 @@ export function light(d, { id = "", between = RUN, dash = 26, width = 7 } = {}) 
   };
 }
 
+/** A path that changes its shape by itself, and its twin at rest. */
+export const bends = (look, d, animate) =>
+  `<g class="bends"><path ${look} d="${d}">${animate}</path></g><g class="still"><path ${look} d="${d}"/></g>`;
+
 /** The line with a smile and the ground under it, bending together, the eyes and the dawn behind them. */
 export function smiling(t, { from, x, end, deep, floor, paint = "line" }) {
   const line = (d) => smile(from, x, d, end);
@@ -119,7 +123,11 @@ export function smiling(t, { from, x, end, deep, floor, paint = "line" }) {
   const times = [0, FLAT, FLAT + 0.045, RUN[1] - 0.01, RUN[1] + 0.04, RUN[1] + 0.075, RUN[1] + 0.11, 1];
   const ease = ["0 0 1 1", ".5 0 .3 1", "0 0 1 1", ".2 .6 .3 1", ".4 0 .5 1", ".4 0 .5 1", "0 0 1 1"];
   const bending = (shape, look) =>
-    `<path ${look} d="${shape(deep)}"><animate attributeName="d" dur="${TURN}s" repeatCount="indefinite" calcMode="spline" keyTimes="${times.map((v) => num(v, 3)).join(";")}" keySplines="${ease.join(";")}" values="${depths.map(shape).join(";")}"/></path>`;
+    bends(
+      look,
+      shape(deep),
+      `<animate attributeName="d" dur="${TURN}s" repeatCount="indefinite" calcMode="spline" keyTimes="${times.map((v) => num(v, 3)).join(";")}" keySplines="${ease.join(";")}" values="${depths.map(shape).join(";")}"/>`,
+    );
   const middle = x + 178;
   const eye = (cx) => `<circle class="eye" cx="${cx}" cy="-72" r="13.5" fill="${t.eyes ?? `url(#${paint})`}"/>`;
   return {
@@ -144,5 +152,6 @@ export const lights = (t) =>
 
 export const lineCss = (width) => `.line{fill:none;stroke-width:${width};stroke-linecap:round;stroke-linejoin:round}`;
 
-/** Who asked for less motion gets the finished picture. */
-export const CALM = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}";
+/** Who asked for less motion gets the finished picture. CSS cannot stop an <animate>: such a shape has a still twin. */
+export const CALM =
+  ".still{display:none}@media (prefers-reduced-motion:reduce){*{animation:none!important}.bends{display:none}.still{display:inline}}";
