@@ -66,17 +66,6 @@ Linux.
 
 <img src="assets/results/cfd.svg" height="26" align="absmiddle" alt="CFD"> of the steam generators of VVER reactors in ANSYS CFX, compared with PIV and LDV measurements.
 
-## Code to read
-
-- **[CogniBoiler](https://github.com/dimbo1324/CogniBoiler)**, a digital twin of a 300 MW steam unit. A feedwater
-  pump fails, the interlock trips the unit, and the operator brings it back. Python, React, MQTT, OPC UA.
-- **[Virtual PLC](https://github.com/dimbo1324/virtual-plc-pid-mqtt-r)**, a small PLC simulator with PID
-  controllers, MQTT telemetry and a live dashboard. Go.
-- **[SMR twin](https://github.com/dimbo1324/smr-digital-twin-platform-r)**, a control room over a simulated
-  small modular reactor: commands, alarms, trends, reports. Go, React, TimescaleDB.
-- **[The website of Celeste POS](https://github.com/dimbo1324/celeste-pos/tree/main/website)**, nine languages
-  and a terminal for your own camera. TypeScript, Astro.
-
 ## Tools
 
 **Industrial automation**<br>
